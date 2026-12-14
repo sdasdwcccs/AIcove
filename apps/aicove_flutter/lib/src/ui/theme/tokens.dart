@@ -66,20 +66,19 @@ const moeDividerColor = Color(0xFFEDF1F4);
 const moeFocus = Color(0xFF3390EC); // 聚焦/按钮颜色
 
 // ===== 暗色模式 =====
-const moePrimaryDark = Color(0xFF6BA1D8); // 主色调蓝色（暗色版，稍微降低亮度）
-const moeSurfaceDark = Color(0xFF000000); // 表面背景色（纯黑）
-const moeSurfaceAltDark = moeSurfaceDark; // 次级表面沿用统一基础色
-// 暗色容器必须比页面底色浅一档，纯色材质下才能与纯黑背景分层；
-// 模糊材质暗色底色按此值反推，叠在纯黑上与实色容器一致。
-const moePanelDark = Color(0xFF1C1C1C); // 容器背景（卡片/聊天面板）
+// 庇护所暗色基底：夜蓝灰取代纯黑，玻璃材质叠上壁纸时仍保留层次。
+const moePrimaryDark = Color(0xFF9BC9BF); // 低饱和海盐绿
+const moeSurfaceDark = Color(0xFF14181E); // 主窗口背景
+const moeSurfaceAltDark = Color(0xFF1A2028); // 次级表面
+const moePanelDark = Color(0xFF222A34); // 卡片/聊天面板
 const moeBgMainDark = moeSurfaceDark; // 主背景色
-const moeTextDark = Color(0xFFE5E8EB); // 主文本颜色（浅色文字）
-const moeTextSecondaryDark = Color(0xFFADB5BD); // 次要文本颜色
-const moeMutedDark = Color(0xFF8B95A1); // 弱化文本颜色
-const moeBorderDark = Color(0xFF38383A); // 分割线颜色
-const moeBorderLightDark = Color(0xFF2C2C2E); // 淡色边框
-const moeDividerColorDark = Color(0xFF1F1F1F); // 更柔和的分割线颜色
-const moeFocusDark = Color(0xFF6BA1D8); // 聚焦/按钮颜色
+const moeTextDark = Color(0xFFE7EDF2); // 主文本颜色
+const moeTextSecondaryDark = Color(0xFFAAB6C2); // 次要文本颜色
+const moeMutedDark = Color(0xFF81909E); // 弱化文本颜色
+const moeBorderDark = Color(0xFF2C3642); // 分割线颜色
+const moeBorderLightDark = Color(0xFF3D4A59); // 淡色边框
+const moeDividerColorDark = Color(0xFF252E39); // 更柔和的分割线颜色
+const moeFocusDark = Color(0xFFA8D5CC); // 聚焦/按钮颜色
 
 // 分割线宽度（使用 1 物理像素的细线，贴近 MoeTalk 样式）
 // 说明：0.5 个逻辑像素在常见屏幕密度下等于 1px，视觉更轻且不会产生明显空隙。
@@ -106,15 +105,15 @@ const moeBubbleRightBg = Color(0xFF4A90E2); // 用户消息背景（主蓝色）
 const moeBubbleRightBorder = Color(0xFF4A90E2);
 
 // 气泡 - 暗色模式
-const moeBubbleLeftBgDark = Color(0xFF3A4555); // AI 消息背景（暗色）
-const moeBubbleLeftBorderDark = Color(0xFF3A4555);
-const moeBubbleLeftFgDark = Color(0xFFE5E8EB);
-const moeBubbleRightBgDark = moePrimaryDark; // 用户消息背景（主蓝色暗色版）
-const moeBubbleRightBorderDark = moePrimaryDark;
+const moeBubbleLeftBgDark = Color(0xFF252E39); // AI 消息背景
+const moeBubbleLeftBorderDark = Color(0xFF3D4A59);
+const moeBubbleLeftFgDark = Color(0xFFE7EDF2);
+const moeBubbleRightBgDark = Color(0xFF416B65); // 用户消息背景
+const moeBubbleRightBorderDark = Color(0xFF6F9F95);
 
 // 强调色
 const moeAccent = Color(0xFFFC879B);
-const moeAccentDark = Color(0xFFD4AF37); // 暗色模式强调色（金属金，配纯黑背景）
+const moeAccentDark = Color(0xFF9BC9BF); // 暗色模式强调色
 
 // Toast 语义色 - 浅色模式
 const moeToastSuccess = Color(0xFF4CAF50); // 成功（绿）

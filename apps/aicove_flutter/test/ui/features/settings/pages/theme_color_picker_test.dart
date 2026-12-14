@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('主题色：默认／晴空／自定义三格，与壁纸格同宽；自定义可分别选浅色深色', (tester) async {
+  testWidgets('主题色：庇护所／默认／晴空／自定义，与壁纸格同宽；自定义可分别选浅色深色', (tester) async {
     await tester.binding.setSurfaceSize(const Size(420, 1400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     SharedPreferences.setMockInitialValues({});
@@ -30,7 +30,8 @@ void main() {
 
     Finder skin(InterfaceSkin s) =>
         find.byKey(ValueKey('interface-skin-${s.value}'));
-    expect(InterfaceSkin.values, hasLength(3));
+    expect(find.text('庇护所'), findsOneWidget);
+    expect(InterfaceSkin.values, hasLength(4));
     final wallpaperWidth = tester
         .getSize(find.byKey(const ValueKey('global-wallpaper-none')))
         .width;

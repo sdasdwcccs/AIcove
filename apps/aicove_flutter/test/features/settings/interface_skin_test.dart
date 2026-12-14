@@ -18,20 +18,20 @@ void main() {
     return container;
   }
 
-  test('默认皮肤：浅色粉色强调，暗色金色强调、纯黑背景', () async {
+  test('默认皮肤：浅色灰绿强调，暗色海盐绿强调、夜蓝灰背景', () async {
     SharedPreferences.setMockInitialValues({});
     final container = await open();
     addTearDown(container.dispose);
 
     final settings = container.read(appSettingsProvider).requireValue;
-    expect(settings.interfaceSkin, InterfaceSkin.classic);
-    expect(container.read(accentColorProvider), const Color(0xFFFC96AA));
-    expect(container.read(darkAccentColorProvider), const Color(0xFFD4AF37));
+    expect(settings.interfaceSkin, InterfaceSkin.shelter);
+    expect(container.read(accentColorProvider), const Color(0xFF557F78));
+    expect(container.read(darkAccentColorProvider), const Color(0xFF9BC9BF));
 
     final dark = MoeColors.dark(accentColor: settings.darkAccentColor);
-    expect(dark.primary, const Color(0xFFD4AF37));
-    expect(dark.surface, const Color(0xFF000000));
-    expect(dark.bgMain, const Color(0xFF000000));
+    expect(dark.primary, const Color(0xFF9BC9BF));
+    expect(dark.surface, const Color(0xFF14181E));
+    expect(dark.bgMain, const Color(0xFF14181E));
   });
 
   test('切换内置主题色与自定义浅色／深色主题色跨启动保留', () async {
@@ -74,15 +74,15 @@ void main() {
       addTearDown(container.dispose);
       expect(
         container.read(appSettingsProvider).requireValue.interfaceSkin,
-        InterfaceSkin.classic,
+        InterfaceSkin.shelter,
       );
     });
   }
 
   for (final (accent, background, expected) in [
-    ('FC96AA', 'default', InterfaceSkin.classic),
-    ('pink', 'white', InterfaceSkin.classic),
-    ('FC96AA', 'momotalk', InterfaceSkin.classic),
+    ('FC96AA', 'default', InterfaceSkin.shelter),
+    ('pink', 'white', InterfaceSkin.shelter),
+    ('FC96AA', 'momotalk', InterfaceSkin.shelter),
     ('FC96AA', 'warm', InterfaceSkin.custom),
     ('3390EC', 'default', InterfaceSkin.custom),
   ]) {

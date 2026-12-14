@@ -144,11 +144,12 @@ InterfaceSkin _legacyInterfaceSkin(
   String accentColor,
   ChatBackgroundColor chatBackground,
 ) {
+  if (accentColor.toUpperCase() == '557F78') return InterfaceSkin.shelter;
   if (accentColor.toUpperCase() != 'FC96AA') return InterfaceSkin.custom;
   return switch (chatBackground) {
     ChatBackgroundColor.defaultColor ||
-    ChatBackgroundColor.white => InterfaceSkin.classic,
-    ChatBackgroundColor.momotalk => InterfaceSkin.classic,
+    ChatBackgroundColor.white ||
+    ChatBackgroundColor.momotalk => InterfaceSkin.shelter,
     ChatBackgroundColor.warm => InterfaceSkin.custom,
   };
 }
@@ -434,8 +435,9 @@ AppSettings _mapToSettings(Map<String, dynamic> data) {
   }
   final isDarkMode = (data['is_dark_mode'] as bool?) ?? false;
   final useSystemTheme = (data['use_system_theme'] as bool?) ?? true;
-  // 支持十六进制颜色值（如 'FC96AA'）或旧枚举值（如 'pink'）
-  final rawAccent = (data['accent_color'] as String?) ?? 'FC96AA';
+  // 支持十六进制颜色值（如 '557F78'）或旧枚举值（如 'pink'）。
+  // 旧数据没有主题字段时仍按旧配色迁移，不覆盖用户明确选择过的皮肤。
+  final rawAccent = (data['accent_color'] as String?) ?? '557F78';
   final accentColor = _migrateAccentColor(rawAccent);
   final darkAccentColorHex = data['dark_accent_color'] as String?;
   final interfaceSkin =

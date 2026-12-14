@@ -174,6 +174,10 @@ Map<String, dynamic> buildDefaultUiModelsStoreData() => <String, dynamic>{
   'enhanced_dialogue_settings': _defaultEnhancedDialogueSettings(),
   'call_flow_settings': _defaultCallFlowSettings(),
   'chat_background_color': 'default',
+  // Shelter default: quiet night-blue surfaces with a low-saturation sea-salt accent.
+  'accent_color': '557F78',
+  'dark_accent_color': '9BC9BF',
+  'interface_skin': 'shelter',
   'is_dark_mode': false,
   'use_system_theme': true,
   'hide_user_avatar': true,

@@ -321,7 +321,7 @@ enum ChatBackgroundColor {
   }
 }
 
-/// 暗色模式默认强调色：金属金，与纯黑背景对比约 10:1。
+/// 庇护所暗色模式默认强调色：低饱和海盐绿，适合夜蓝灰底色。
 const kDefaultDarkAccentColor = Color(0xFFD4AF37);
 
 /// 主题色：内置的浅色／暗色强调色组合；[custom] 使用 [AppSettings.accentColor]
@@ -338,6 +338,12 @@ enum InterfaceSkin {
     '晴空',
     lightAccent: Color(0xFF3390EC),
     darkAccent: Color(0xFF5AA9F0),
+  ),
+  shelter(
+    'shelter',
+    '庇护所',
+    lightAccent: Color(0xFF557F78),
+    darkAccent: Color(0xFF9BC9BF),
   ),
   custom('custom', '自定义');
 
@@ -1451,7 +1457,7 @@ class AppSettings {
     required this.useSystemTheme,
     required this.accentColor,
     this.darkAccentColorHex,
-    this.interfaceSkin = InterfaceSkin.classic,
+    this.interfaceSkin = InterfaceSkin.shelter,
     this.hideUserAvatar = true,
     this.singleAvatarPerTurn = false,
     this.expandAudioText = true,
